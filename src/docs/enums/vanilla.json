@@ -6112,7 +6112,15 @@
     "ROOM_BLUE_ROOM_IDX": "-16",
     "ROOM_EXTRA_BOSS_IDX": "-17",
     "ROOM_ANGEL_SHOP_IDX": "-18",
-    "NUM_OFF_GRID_ROOMS": "18",
+	"ROOM_DEATHMATCH_IDX": {
+		"value": "-19",
+		"comment": "**[Repentance+ Only]**"
+	},
+	"ROOM_LIL_PORTAL_IDX": {
+		"value": "-20",
+		"comment": "**[Repentance+ Only]**"
+	},
+    "NUM_OFF_GRID_ROOMS": "20",
     "MAX_GRID_ROOMS": "507",
     "MAX_ROOMS": "525",
     "ROOM_MIRROR_IDX": "-100",

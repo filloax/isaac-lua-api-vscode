@@ -319,7 +319,7 @@ function Isaac.SetCurrentFloorMusic(musicid)
 end
 
 ---@param backdropid BackdropType
-function Isaac.GetCurrentFloorBackdrop(backdropid)
+function Isaac.SetCurrentFloorBackdrop(backdropid)
 end
 
 ---@param name string
