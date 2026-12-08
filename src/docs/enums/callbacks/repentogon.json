@@ -4685,6 +4685,9 @@
         "name": "Pickup"
       },
       {
+        "type": "LootList"
+      },
+      {
         "type": "boolean",
         "name": "ShouldAdvance"
       },
