@@ -24,7 +24,7 @@ local Beam = {}
 ---@param useOverlay boolean
 ---@param unknownBool boolean TODO: Document me!
 ---@return Beam
----@overload fun(sprite: Sprite, layerName: string, useOverlay: boolean, unknownBool: boolean)
+---@overload fun(sprite: Sprite, layerName: string, useOverlay: boolean, unknownBool: boolean): Beam
 function _G.Beam(sprite, layerId, useOverlay, unknownBool)
 end
 
