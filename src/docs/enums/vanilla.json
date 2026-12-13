@@ -1107,7 +1107,7 @@
 	},
     "FLAG_RENDER_WALL": {
 		"value": "1 << 13",
-		"comment": "Meant for entities that have a sprite loaded that represent a wall texture. Entities with this flag will be removed afte"
+		"comment": "Meant for entities that have a sprite loaded that represent a wall texture. Entities with this flag will be removed after their first render. (Removing the entity is desirable because we would not want it to override other things that render to the wall, like bomb explosions.) You can use EntityFlag.NO_REMOVE_ON_TEX_RENDER to disable this behavior."
 	},
     "FLAG_INTERPOLATION_UPDATE": {
 		"value": "1 << 14",
