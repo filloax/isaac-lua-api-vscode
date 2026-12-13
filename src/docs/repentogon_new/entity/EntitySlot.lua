@@ -34,11 +34,11 @@ end
 
 ---Returns the timeout in frames until the slot determines its prize. Not used by all slots.
 ---
+---All Slot Machines: Duration of the Wiggle animation to play until paying out with a reward.
+---
 ---All Beggars except Bomb Beggar: Increases randomly with each payment, returning either `1 << 16`, `1 << 17`, or the sum of them, resetting to 0 upon giving a reward.
 ---
 ---Crane Game: For the first successful payout, minimum timeout is `1 << 16`, still increasing by 30 and counting down. Second payout is `1 << 17`. Third payout is `1 << 16` + `1 << 17`.
----
----Returns `0` for all other vanilla slots.
 ---@return integer
 function EntitySlot:GetTimeout()
 end
@@ -69,7 +69,11 @@ end
 function EntitySlot:SetPrizeCollectible(collectible)
 end
 
----Sets the prize type of the slot. See `EntitySlot:GetPrizeType` for more information.
+---Shell Game and Hell Game: The `PickupVariant` of the potential prize.
+--
+---Slot Machine: The type of prize it will output. Successful prize types are `3`-`12`.
+---
+---Bomb Bum: The type of prize it will output. `1` - Coins. `2` - A heart. `3` - Collectible.
 ---@param prizeType integer
 function EntitySlot:SetPrizeType(prizeType)
 end
@@ -79,7 +83,13 @@ end
 function EntitySlot:SetState(state)
 end
 
----Sets the timeout of the slot. See `EntitySlot:GetTimeout` for more information.
+---Sets the timeout in frames until the slot determines its prize. Not used by all slots.
+---
+---All Beggars except Bomb Beggar: Increases randomly with each payment, returning either `1 << 16`, `1 << 17`, or the sum of them, resetting to 0 upon giving a reward.
+---
+---Crane Game: For the first successful payout, minimum timeout is `1 << 16`, still increasing by 30 and counting down. Second payout is `1 << 17`. Third payout is `1 << 16` + `1 << 17`.
+---
+---All Slot Machines: Duration of the Wiggle animation to play until paying out with a reward.
 ---@param timeout integer
 function EntitySlot:SetTimeout(timeout)
 end
