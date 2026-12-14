@@ -60,7 +60,7 @@ function MusicManager:PitchSlide(TargetPitch)
 end
 
 ---@param ID Music
----@param Volume number
+---@param Volume? number
 function MusicManager:Play(ID, Volume)
 end
 
