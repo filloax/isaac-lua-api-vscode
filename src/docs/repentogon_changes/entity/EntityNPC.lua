@@ -154,12 +154,14 @@ end
 function EntityNPC:GetDarkRedChampionRegenTimer()
 end
 
----Returns the unique `LootList` used by Fireplaces.
+---@deprecated
+---Returns the unique `LootList` used by Fireplaces, but this is now deprecated. Please use EntityNPC:GetLootList()
 ---@return LootList
 function EntityNPC:GetFireplaceLoot()
 end
 
----Returns the unique `LootList` used by Shopkeepers.
+---@deprecated
+---Returns the unique `LootList` used by Shopkeepers, but this is now deprecated. Please use EntityNPC:GetLootList()
 ---@return LootList
 function EntityNPC:GetShopkeeperLoot()
 end
@@ -198,4 +200,15 @@ end
 ---@param sourceEnt? Entity @default: `nil`
 ---@param damage? number @default: `3.5`
 function EntityNPC:ApplyTearflagEffects(pos, tearFlags, sourceEnt, damage)
+end
+
+---@param shouldAdvance? boolean @default: `false`.
+---@return LootList
+function EntityNPC:GetLootList(shouldAdvance)
+end
+
+---Refreshes the loot preview shown by Guppy's Eye for this NPC.
+---
+---Only Fireplaces and Shopkeepers naturally call this function, so if you want to add/modify an NPC's LootList, you should call this once.
+function EntityNPC:UpdatePickupGhosts()
 end

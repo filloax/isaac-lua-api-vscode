@@ -227,23 +227,9 @@ function Isaac.GridSpawn(gridEntityType, variant, position, forced)
 end
 
 ---@param modRef table
----@return boolean
-function Isaac.HasModData(modRef)
-end
-
----@param modRef table
----@return string
-function Isaac.LoadModData(modRef)
-end
-
----@param modRef table
 ---@param modName string
 ---@param apiVersion integer
 function Isaac.RegisterMod(modRef, modName, apiVersion)
-end
-
----@param modRef table
-function Isaac.RemoveModData(modRef)
 end
 
 ---@param str string
@@ -266,11 +252,6 @@ end
 ---@param B number
 ---@param A number
 function Isaac.RenderText(str, X, Y, R, G, B, A)
-end
-
----@param modRef table
----@param data string
-function Isaac.SaveModData(modRef, data)
 end
 
 ---@param pos Vector

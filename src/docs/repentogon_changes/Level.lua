@@ -144,3 +144,9 @@ end
 ---@return RNG
 function Level:GetGenerationRNG()
 end
+
+---Initializes the passed `roomConfigRoom` to the assigned `index`.
+---@param index integer
+---@param roomConfigRoom any
+function Level:InitializeCustomOffGridRoom(index, roomConfigRoom)
+end

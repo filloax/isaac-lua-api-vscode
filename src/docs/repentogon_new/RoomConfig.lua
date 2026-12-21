@@ -49,5 +49,9 @@ end
 function RoomConfig.LoadStb(stbType, mode, stbFileName)
 end
 
+---@return integer
+function RoomConfig.GetNumStages()
+end
+
 ---@alias RoomConfigHolder RoomConfig
 _G.RoomConfigHolder = RoomConfig

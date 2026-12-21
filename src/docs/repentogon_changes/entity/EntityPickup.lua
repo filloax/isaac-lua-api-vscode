@@ -187,3 +187,15 @@ end
 ---@param canReroll boolean
 function EntityPickup:SetCanRerollOverride(canReroll)
 end
+
+---@return boolean
+function EntityPickup:ShouldIgnoreModifiers()
+end
+
+---Makes the player pay the specified price and triggers all effects that react to a Shop Item being purchased.
+---
+---A `PaidPrice` == 0, will make the function get the price from the pickup directly. If you don't want the player to pay, use `PickupPrice.PRICE_FREE`
+---@param player EntityPlayer
+---@param paidPrice PickupPrice
+function EntityPickup:TriggerShopPurchase(player, paidPrice)
+end

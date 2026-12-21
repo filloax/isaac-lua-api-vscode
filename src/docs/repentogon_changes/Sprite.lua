@@ -91,7 +91,8 @@ function Sprite:WasOverlayEventTriggered(eventName)
 end
 
 ---@param path string
-function Sprite:SetCustomShader(path)
+---@param cycleDuration? boolean
+function Sprite:SetCustomShader(path, cycleDuration)
 end
 
 function Sprite:ClearCustomShader()
@@ -104,7 +105,8 @@ function Sprite:HasCustomShader(path)
 end
 
 ---@param path string
-function Sprite:SetCustomChampionShader(path)
+---@param cycleDuration? boolean
+function Sprite:SetCustomChampionShader(path, cycleDuration)
 end
 
 function Sprite:ClearCustomChampionShader()

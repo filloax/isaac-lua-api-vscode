@@ -2339,11 +2339,22 @@
       {
         "type": "StageType",
         "name": "Type"
+      },
+      {
+        "type": "StbType"
+      },
+      {
+        "type": "FloorNum",
+        "name": "LevelStage"
+      },
+      {
+        "type": "IsNatural",
+        "name": "boolean"
       }
     ],
     "returns": [
       {
-        "type": "{Level: LevelStage?, Type: StageType?}"
+        "type": "{StageID: StbType, Floor: 1|2|nil}?"
       }
     ],
     "comment": "Called when the game selects which level (also known as stage) to load, usually when the player enters a trapdoor. Return a table of parameters to change what level is loaded."
@@ -2995,6 +3006,28 @@
       }
     ],
     "comment": "Called right before Mega Satan forcibly ends the game. Return `true` to suppress the ending, guaranteeing a portal to the Void while retaining the completion mark for active characters."
+  },
+  "MC_GET_BOSS_MUSIC": {
+    "value": "1202",
+    "args": [
+      {
+        "type": "BossType",
+        "name": "BossID"
+      },
+      {
+        "type": "boolean",
+        "name": "isClear"
+      }
+    ],
+    "returns": [
+      {
+        "type": "Music"
+      }
+    ],
+    "param": {
+      "type": "BossType"
+    },
+    "comment": "Return a music track to override what music is used for the boss room."
   },
   "MC_POST_MODS_LOADED": {
     "value": "1210",
@@ -4675,7 +4708,22 @@
         "type": "LootList"
       }
     ],
+    "param": {
+      "type": "PickupVariant",
+      "optional": true
+    },
     "comment": "Called before the pickup determines its loot content. Accepts a `LootList` to completely replace loot content. If `ShouldAdvance` is `false`, the loot is being checked (such as for a Guppy's Eye preview) but the RNG should not be advanced. The provided RNG (the DropRNG of the entity) will be reset at the end of the callback to preserve the original seed, so you can use the provided RNG for easy consistent results between loot previews and when the loot actually spawns."
+  },
+  "MC_PRE_PICKUP_UPDATE_GHOST_PICKUPS": {
+    "value": "1335",
+    "args": [
+      {
+        "type": "EntityPickup",
+        "name": "Pickup"
+      }
+    ],
+    "returns": [],
+    "comment": "Called before a ghost pickup of the loot content is applied to the pickup. Return `true` to apply pickup ghost to your pickup entity, `false` to cancel it."
   },
   "MC_POST_PICKUP_GET_LOOT_LIST": {
     "value": "1336",
@@ -4704,18 +4752,137 @@
         "type": "LootList"
       }
     ],
+    "param": {
+      "type": "PickupVariant",
+      "optional": true
+    },
     "comment": "Called after the pickup determines its loot content. The provided `LootList` can be modified, so this is a good place to make small modifications such as adding to the loot. If `ShouldAdvance` is `false`, the loot is being checked (such as for a Guppy's Eye preview) but the RNG should not be advanced. The provided RNG (the DropRNG of the entity) will be reset at the end of the callback to preserve the original seed, so you can use the provided RNG for easy consistent results between loot previews and when the loot actually spawns."
   },
-  "MC_PRE_PICKUP_UPDATE_GHOST_PICKUPS": {
-    "value": "1335",
+  "MC_PRE_NPC_GET_LOOT_LIST": {
+    "value": "1337",
     "args": [
       {
-        "type": "EntityPickup",
-        "name": "Pickup"
+        "type": "EntityNPC",
+        "name": "NPC"
+      },
+      {
+        "type": "boolean",
+        "name": "ShouldAdvance"
+      },
+      {
+        "type": "RNG"
+      }
+    ],
+    "returns": [
+      {
+        "type": "LootList"
+      }
+    ],
+    "param": {
+      "type": "EntityType",
+      "optional": true
+    },
+    "comment": "Return a LootList to override the default loot (the default would be empty except for shopkeepers and fireplaces). Prefer to use the provided RNG, since it will be automatically reset at the end of the callback if ShouldAdvance is false."
+  },
+  "MC_PRE_NPC_UPDATE_GHOST_PICKUPS": {
+    "value": "1338",
+    "args": [
+      {
+        "type": "EntityNPC",
+        "name": "NPC"
+      }
+    ],
+    "returns": [
+      {
+        "type": "boolean"
+      }
+    ],
+    "param": {
+      "type": "EntityType",
+      "optional": true
+    },
+    "comment": "Return `true` to force a loot preview to appear, `false` to prevent it."
+  },
+  "MC_POST_NPC_GET_LOOT_LIST": {
+    "value": "1339",
+    "args": [
+      {
+        "type": "EntityNPC",
+        "name": "NPC"
+      },
+      {
+        "type": "LootList"
+      },
+      {
+        "type": "boolean",
+        "name": "ShouldAdvance"
+      },
+      {
+        "type": "RNG"
       }
     ],
     "returns": [],
-    "comment": "Called before a ghost pickup of the loot content is applied to the pickup. Return `true` to apply pickup ghost to your pickup entity, `false` to cancel it."
+    "param": {
+      "type": "EntityType",
+      "optional": true
+    },
+    "comment": "Additional pickups can be added to the provided LootList. Prefer to use the provided RNG, since it will be automatically reset at the end of the callback if ShouldAdvance is false."
+  },
+  "MC_PRE_GENERATE_DUNGEON": {
+    "value": "1340",
+    "args": [
+      {
+        "type": "DungeonGenerator"
+      },
+      {
+        "type": "RNG"
+      },
+      {
+        "type": "DungeonType"
+      }
+    ],
+    "returns": [
+      {
+        "type": "boolean"
+      }
+    ],
+    "param": {
+      "type": "DungeonType"
+    },
+    "comment": "Returning `true`, if the layout you created is valid, will terminate the callback and use the layout for the floor. **Only one mod at a time may create a custom layout**. This callback is primarily intended for special cases where manual generation is most useful, such as custom stages or unique challenges. For other needs, see `MC_LEVEL_GENERATOR_PARAMS`."
+  },
+  "MC_LEVEL_GENERATOR_PARAMS": {
+    "value": "1341",
+    "args": [
+      {
+        "type": "LevelGeneratorParams"
+      },
+      {
+        "type": "RNG"
+      },
+      {
+        "type": "LevelStage",
+        "name": "Stage"
+      },
+      {
+        "type": "StageType"
+      },
+      {
+        "type": "StbType",
+        "name": "StageID"
+      },
+      {
+        "type": "integer",
+        "name": "Floor"
+      }
+    ],
+    "returns": [],
+    "param": {
+      "type": "StbType",
+      "name": "StageID",
+      "optional": "true"
+    },
+    "comment": "Allows you to request adjustments to the game's vanilla level generation before it generates. StageID allows you to identify the current stage, including custom stages. Floor is 1 or 2 depending on if you're on a second floor, like Basement II."
   },
   "MC_POST_PLAYER_ADD_EFFECT": {
     "value": "1273",
@@ -6620,6 +6787,77 @@
     "returns": [],
     "comment": "Called when generating the Ascent layout and one of the previously saved room is restored. The string key (e.g. \"boss_0\", \"treasure_0\") identifies which slot the room was saved into."
   },
+  "MC_PRE_GAME_STATE_SAVE": {
+    "value": "1309",
+    "args": [],
+    "returns": [],
+    "comment": ""
+  },
+  "MC_POST_GAME_STATE_SAVE": {
+    "value": "1310",
+    "args": [],
+    "returns": [],
+    "comment": ""
+  },
+  "MC_PRE_GAME_STATE_RESTORE": {
+    "value": "1311",
+    "args": [],
+    "returns": [],
+    "comment": ""
+  },
+  "MC_POST_GAME_STATE_RESTORE": {
+    "value": "1312",
+    "args": [],
+    "returns": [],
+    "comment": ""
+  },
+  "MC_SHOULD_SAVE_ENTITY": {
+    "value": "1313",
+    "args": [
+      {
+        "type": "Entity"
+      },
+      {
+        "type": "boolean",
+        "name": "isRoomClear"
+      }
+    ],
+    "returns": [
+      {
+        "type": "boolean"
+      }
+    ],
+    "param": {
+      "type": "EntityType"
+    },
+    "comment": "Can be used to override whether or not the entity should be saved."
+  },
+  "MC_ENTITY_SAVE": {
+    "value": "1314",
+    "args": [
+      {
+        "type": "Entity"
+      }
+    ],
+    "returns": [],
+    "param": {
+      "type": "EntityType"
+    },
+    "comment": ""
+  },
+  "MC_ENTITY_RESTORE": {
+    "value": "1315",
+    "args": [
+      {
+        "type": "Entity"
+      }
+    ],
+    "returns": [],
+    "param": {
+      "type": "EntityType"
+    },
+    "comment": "Use this callback when fetching save data for an entity, as it is empty on MC_POST_X_INIT."
+  },
   "MC_PRE_ADD_TRINKET": {
     "value": "1014",
     "args": [
@@ -7241,6 +7479,40 @@
       "comment": "The string variant matches against GroupKey."
     },
     "comment": "Called whenever an innate trinket is removed."
+  },
+  "MC_PRE_SELECT_AMBUSH_WAVE": {
+    "value": "1058",
+    "args": [
+      {
+        "type": "RoomConfigRoom"
+      },
+      {
+        "type": "integer",
+        "name": "Seed"
+      }
+    ],
+    "returns": [
+      {
+        "type": "RoomConfigRoom?"
+      }
+    ]
+  },
+  "MC_PRE_SELECT_GREED_WAVE": {
+    "value": "1059",
+    "args": [
+      {
+        "type": "RoomConfigRoom"
+      },
+      {
+        "type": "integer",
+        "name": "Seed"
+      }
+    ],
+    "returns": [
+      {
+        "type": "RoomConfigRoom"
+      }
+    ]
   },
   "MC_PRE_BRIMSTONE_SNEEZE": {
     "value": "1036",

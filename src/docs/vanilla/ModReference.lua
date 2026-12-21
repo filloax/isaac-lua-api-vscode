@@ -15,24 +15,9 @@ end
 function ModReference:AddPriorityCallback(callbackID, priority, callbackFn, entityID)
 end
 
----@return boolean
-function ModReference:HasData()
-end
-
----@return string
-function ModReference:LoadData()
-end
-
 ---@param callbackID integer
 ---@param callbackFn function
 function ModReference:RemoveCallback(callbackID, callbackFn)
-end
-
-function ModReference:RemoveData()
-end
-
----@param data string
-function ModReference:SaveData(data)
 end
 
 -- Disabled as it will complain about mod tables with added functions

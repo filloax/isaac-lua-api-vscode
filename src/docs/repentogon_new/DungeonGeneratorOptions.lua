@@ -1,0 +1,12 @@
+---@class DungeonGeneratorOptions
+---@field Stage StbType? @default: `-1`
+---@field RoomType RoomType? @default: `RoomType.ROOM_DEFAULT`
+---@field RoomShape RoomShape? @default: `RoomShape.ROOMSHAPE_1x1
+---@field MinVariant integer? @default: `0`
+---@field MaxVariant integer? @default: `-1 (All)`
+---@field MinDifficulty integer? If unspecified for normal rooms, defaults to the difficulty range used by vanilla for based on the current stage and difficulty, falling back to a more broad range if needed.
+---@field MaxDifficulty integer? If unspecified for normal rooms, defaults to the difficulty range used by vanilla for based on the current stage and difficulty, falling back to a more broad range if needed.
+---@field Doors integer? @default: `-1 (Auto)`. By default, required doors are computed after all rooms are placed, based on what other rooms are adjacent. Manually specifying Doors here restricts what doors can be used, and also enables placing adjacent rooms that are not connected to each other with doors.
+---@field SubType integer? If unspecified, defaults to recreating the vanilla subtype selection (Pay to Win treasure rooms, shop levels, picking a boss from the BossPool, etc). Passing `-1` can disable the subtype filter entirely, though room subtypes are usually meaningful, and vanilla typically specifies them during room placement.
+---@field Mode integer? @default: `-1 (Current)`
+

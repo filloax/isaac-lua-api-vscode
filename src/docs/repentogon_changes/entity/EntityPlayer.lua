@@ -1628,3 +1628,35 @@ end
 
 function _G.EntityPlayer.CalculateBagOfCraftingOutput(collectible)
 end
+
+---@return number
+function EntityPlayer:GetFallingSpeed()
+end
+
+---@return number
+function EntityPlayer:GetHeadScale()
+end
+
+---@return number
+function EntityPlayer:GetBodyScale()
+end
+
+---@param speed number
+function EntityPlayer:SetFallingSpeed(speed)
+end
+
+---@param scale number
+function EntityPlayer:SetHeadScale(scale)
+end
+
+---@param scale number
+function EntityPlayer:SetBodyScale(scale)
+end
+
+---Triggers all effects that react to a devil deal being taken (i.e. Redemption).
+---
+---Should be triggered whenever a pickup is collected when inside a room that can generate devil deals.
+---@param pickup EntityPickup
+---@param paidPrice PickupPrice
+function EntityPlayer:TriggerDevilDealTaken(pickup, paidPrice)
+end

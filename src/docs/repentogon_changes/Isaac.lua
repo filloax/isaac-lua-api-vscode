@@ -466,3 +466,54 @@ end
 ---@return BabySubType
 function Isaac.GetBabyIdByName(name)
 end
+
+---@param modRef table
+---@param filename? string @If specified, checks if a save file with that name exists.
+---@return boolean
+function Isaac.HasModData(modRef, filename)
+end
+
+---@param modRef table
+---@param filename? string @If specified, will attempt to load a save file with that name.
+---@return string @If data is not present, loads an empty string.
+function Isaac.LoadModData(modRef, filename)
+end
+
+---@param modRef table
+---@param filename? string @If specified, deletes the save file with that name.
+function Isaac.RemoveModData(modRef, filename)
+end
+
+---@param modRef table
+---@param data string
+---@param filename? string @If specified, will create a save file with that name local to your mod. It is not automatically appended with a save file slot number, so it can be accessed globally across all save files.
+function Isaac.SaveModData(modRef, data, filename)
+end
+
+---@param name string
+---@return BossType
+function Isaac.GetBossIdByName(name)
+end
+
+---@param name string
+---@return StbType
+function Isaac.GetStageIdByName(name)
+end
+
+---@param name string @Unique identifier assigned to your off-grid room. Keep this handy!
+---@param persistent? boolean @If `true`, will persist for the entire run, similarly to the Lil Portal room from its Repentance+ rework
+---@return integer @Returns the new, or existing, grid index for your off-grid room. Will always be a negative number
+function Isaac.RegisterCustomOffGridRoomIndex(name, persistent)
+end
+
+---If inside a custom grid room, returns its assigned name. Otherwise, returns `nil`.
+---@param index integer
+---@return string?
+function Isaac.GetCustomOffGridRoomName(index)
+end
+
+---If the name has been registered with an off-grid index, returns it. Otherwise, returns `nil`.
+---@param name string
+---@return integer?
+function Isaac.GetCustomOffGridRoomIndex(name)
+end

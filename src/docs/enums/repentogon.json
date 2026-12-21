@@ -4120,10 +4120,10 @@
 	}
   },
   "TrinketSlot": {
-	"PRIMARY": "0",
-	"SECONDARY": "1",
-	"MOMS_PURSE": "1",
-	"BELLY_BUTTON": "1"
+    "PRIMARY": "0",
+    "SECONDARY": "1",
+    "MOMS_PURSE": "1",
+    "BELLY_BUTTON": "1"
   },
   "BlendEquation": {
     "FUNC_ADD": "0",
@@ -4134,13 +4134,22 @@
   },
   "RoomGroup": {
     "GROUP_NONE": "-1",
-	"GROUP_ULTRA_SECRET": "99"
+	  "GROUP_ULTRA_SECRET": "99"
   },
   "AltRockType": {
-	"POT": "1",
-	"MUSHROOM": "2",
-	"SKULL": "3",
-	"POLYP": "4",
-	"BUCKET": "5"
+    "POT": "1",
+    "MUSHROOM": "2",
+    "SKULL": "3",
+    "POLYP": "4",
+    "BUCKET": "5"
+  },
+  "GenerateDungeonType": {
+    "NORMAL": "0",
+    "BLUE_WOMB": "1",
+    "BACKWARDS": "2",
+    "HOME": "3",
+    "RED_REDEMPTION": "4",
+    "GREED": "5"
   }
+
 }

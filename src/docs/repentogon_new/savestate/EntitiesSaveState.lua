@@ -190,3 +190,30 @@ end
 ---@param variant integer
 function EntitiesSaveState:SetVariant(variant)
 end
+
+---Returns whatever icon would be used for the entity.
+---@return MinimapIcon? `nil` if no icon would be shown.
+function EntitiesSaveState:GetMinimapIcon()
+end
+
+---If the entity has an override icon set, returns it.
+---@return MinimapIcon? `nil` if no override is set
+function EntitiesSaveState:GetMinimapIconOverride()
+end
+
+---Allows setting a persistent override to the icon for this specific entity. Not entities of its type - this SPECIFIC one, for as long as it persists.
+---@param group string
+---@param priority integer
+---@param animation string
+---@param frame integer
+---@param modReference? ModReference @default: `nil`.
+function EntitiesSaveState:SetMinimapIconOverride(group, priority, animation, frame, modReference)
+end
+
+---Unique override that prevents this entity from creating a minimap icon at all.
+function EntitiesSaveState:HideMinimapIcon()
+end
+
+---Removes any existing minimap icon override for this entity.
+function EntitiesSaveState:ClearMinimapIconOverride()
+end

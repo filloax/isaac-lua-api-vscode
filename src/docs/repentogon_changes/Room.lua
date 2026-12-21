@@ -262,3 +262,6 @@ function Room:GetFXLayers() end
 ---@param source? Entity @default: `nil`.
 function Room:ClearBossHazards(ignoreNPCs, source)
 end
+
+function Room:RecomputeRoomBounds()
+end

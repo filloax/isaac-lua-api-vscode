@@ -88,3 +88,13 @@ end
 ---@param sound SoundEffect
 function EntityTear:SetInitSound(sound)
 end
+
+---Only works on `TearVariant.GRIDENT`
+---@return BackdropType
+function EntityTear:GetBackdropType()
+end
+
+---Only works on `TearVariant.GRIDENT`
+---@param backdrop BackdropType
+function EntityTear:SetBackdropType(backdrop)
+end
