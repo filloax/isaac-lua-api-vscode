@@ -6827,9 +6827,6 @@
         "type": "boolean"
       }
     ],
-    "param": {
-      "type": "EntityType"
-    },
     "comment": "Can be used to override whether or not the entity should be saved."
   },
   "MC_ENTITY_SAVE": {
@@ -6840,9 +6837,6 @@
       }
     ],
     "returns": [],
-    "param": {
-      "type": "EntityType"
-    },
     "comment": ""
   },
   "MC_ENTITY_RESTORE": {
@@ -6853,9 +6847,6 @@
       }
     ],
     "returns": [],
-    "param": {
-      "type": "EntityType"
-    },
     "comment": "Use this callback when fetching save data for an entity, as it is empty on MC_POST_X_INIT."
   },
   "MC_PRE_ADD_TRINKET": {
