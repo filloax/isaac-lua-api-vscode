@@ -3,7 +3,7 @@ _G.DebugRenderer = {}
 
 ---TODO: Document me!
 ---@param index integer 
----@param unknown boolean TODO: Document me!
+---@param clear boolean
 ---@return Shape 
-function DebugRenderer.Get(index, unknown)
+function DebugRenderer.Get(index, clear)
 end

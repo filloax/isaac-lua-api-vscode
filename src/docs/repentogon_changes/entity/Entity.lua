@@ -103,9 +103,9 @@ end
 function Entity:GetDamageCountdown()
 end
 
----@param unknown boolean
+---@param clear boolean
 ---@return Shape
-function Entity:GetDebugShape(unknown)
+function Entity:GetDebugShape(clear)
 end
 
 --- Returns the corresponding `EntityConfig` entry for this entity.
