@@ -32,12 +32,12 @@ function EntityConfig.GetMaxBabyID()
 end
 
 ---@return integer
-function EntityConfig:GetNumEdenHair()
+function EntityConfig.GetNumEdenHair()
 end
 
 --- Returns the filepath string to the png of the costume, or `nil` for invalid IDs. The first valid ID is 0.
 ---@return string?
-function EntityConfig:GetEdenHair(id)
+function EntityConfig.GetEdenHair(id)
 end
 
 ---@return BossType
