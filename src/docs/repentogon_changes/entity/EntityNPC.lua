@@ -98,7 +98,7 @@ function _G.EntityNPC.ThrowLeech(Position, Source, Target, YPosOffset, Big)
 end
 
 ---@param Origin Vector
----@param Velocity Vector @default: `-10.0`
+---@param Velocity? Vector @default: `-10.0`
 ---@param YOffset? number @default: `0.0`
 ---@param FallSpeed? number @default: `-8.0`
 ---@return EntityNPC
