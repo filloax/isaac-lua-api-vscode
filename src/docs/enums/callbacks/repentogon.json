@@ -894,7 +894,7 @@
       },
       {
         "type": "integer",
-        "name": "MoneySpent"
+        "name": "PricePaid"
       }
     ],
     "returns": [],
@@ -4838,7 +4838,8 @@
         "type": "RNG"
       },
       {
-        "type": "DungeonType"
+        "type": "GenerateDungeonType",
+        "name": "DungeonType"
       }
     ],
     "returns": [
@@ -4847,7 +4848,7 @@
       }
     ],
     "param": {
-      "type": "DungeonType"
+      "type": "GenerateDungeonType"
     },
     "comment": "Returning `true`, if the layout you created is valid, will terminate the callback and use the layout for the floor. **Only one mod at a time may create a custom layout**. This callback is primarily intended for special cases where manual generation is most useful, such as custom stages or unique challenges. For other needs, see `MC_LEVEL_GENERATOR_PARAMS`."
   },

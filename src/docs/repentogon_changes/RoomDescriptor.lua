@@ -69,6 +69,26 @@ end
 function RoomDescriptor_RGON:SetGroup(group)
 end
 
+---@return MinimapIcon?
+function RoomDescriptor_RGON:GetMinimapIcon()
+end
+
+---@return MinimapIcon?
+function RoomDescriptor_RGON:GetMinimapIconOverride()
+end
+
+---@param anim string
+---@param frame integer
+---@param modRef? ModReference @default: `nil`
+function RoomDescriptor_RGON:SetMinimapIconOverride(anim, frame, modRef)
+end
+
+function RoomDescriptor_RGON:HideMinimapIcon()
+end
+
+function RoomDescriptor_RGON:ClearMinimapIconOverride()
+end
+
 ---Creates a new unique group id for `SetGroup`.
 ---
 ---**The function will error if a group with the specified name already exists.**

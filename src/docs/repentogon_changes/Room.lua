@@ -265,3 +265,14 @@ end
 
 function Room:RecomputeRoomBounds()
 end
+
+---Can be used to spawn a door that can warp the player to the targeted room. Can target a grid index both on and off the grid.
+---
+---The door will disappear if the player leaves the room. Respawn it as needed.
+---
+---Requires a DoorSlot to be available, and allowed per the `RoomConfigRoom`.
+---@param targetIndex integer
+---@param doorSlot? DoorSlot @default: `-1`. If unspecified, a random available slot will be picked. This selection is deterministic so long as the set of free door slots is the same.
+---@return GridEntityDoor?
+function Room:TrySpawnCustomSpecialDoor(targetIndex, doorSlot)
+end

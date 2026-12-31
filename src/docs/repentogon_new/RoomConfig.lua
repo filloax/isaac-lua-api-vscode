@@ -53,5 +53,27 @@ end
 function RoomConfig.GetNumStages()
 end
 
+---@param roomType RoomType
+---@param subType? integer @default: `-1`
+---@param stageID? StbType @default: `-1`
+---@return MinimapIcon
+function RoomConfig.GetMinimapIcon(roomType, subType, stageID)
+end
+
+---@param roomType RoomType
+---@param SubType integer
+---@param stageID StbType
+---@param anim string
+---@param frame integer
+---@param modRef? ModReference @default: `nil`
+function RoomConfig.SetMinimapIcon(roomType, SubType, stageID, anim, frame, modRef)
+end
+
+---@param roomType RoomType
+---@param subType integer
+---@param stageID StbType
+function RoomConfig.HideMinimapIcon(roomType, subType, stageID)
+end
+
 ---@alias RoomConfigHolder RoomConfig
 _G.RoomConfigHolder = RoomConfig
