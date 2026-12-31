@@ -430,8 +430,8 @@ function Entity:GetMinimapIconOverride()
 end
 
 ---Allows setting a persistent override to the icon for this specific entity. Not entities of its type - this SPECIFIC one, for as long as it persists.
----@param group string
----@param priority integer
+---@param group MinimapIconGroup | string
+---@param priority MinimapIconPriority | integer
 ---@param animation string
 ---@param frame integer
 ---@param modReference? ModReference @default: `nil`.

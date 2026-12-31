@@ -68,8 +68,8 @@ end
 ---@param entType EntityType
 ---@param variant integer
 ---@param subtype integer
----@param group string
----@param priority integer
+---@param group MinimapIconGroup | string
+---@param priority MinimapIconPriority | integer
 ---@param animation string
 ---@param frame integer
 ---@param modRef? ModReference @default: `nil`.
