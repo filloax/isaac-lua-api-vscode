@@ -2,7 +2,7 @@
 #   "chore: release"            -> publish to all targets (openvsx, vscode)
 #   "chore: release(openvsx)"   -> only the listed targets (comma separated)
 # Can also be run manually
-name: Deploy Extension (v2)
+name: Deploy Extension
 
 on:
   workflow_dispatch:
@@ -100,8 +100,8 @@ jobs:
         name: extension
 
     - name: Publish to Visual Studio Marketplace
-      uses: HaaLeo/publish-vscode-extension@v1
+      uses: HaaLeo/publish-vscode-extension@v2
       with:
-        pat: ${{ secrets.VS_MARKETPLACE_TOKEN }}
+        trustedPublishing: true
         registryUrl: https://marketplace.visualstudio.com
         extensionFile: extension.vsix
