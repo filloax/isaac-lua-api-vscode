@@ -147,6 +147,7 @@ end
 
 ---Initializes the passed `roomConfigRoom` to the assigned `index`.
 ---@param index integer
----@param roomConfigRoom any
-function Level:InitializeCustomOffGridRoom(index, roomConfigRoom)
+---@param roomConfigRoom RoomConfigRoom
+---@param rng? RNG
+function Level:InitializeCustomOffGridRoom(index, roomConfigRoom, rng)
 end
