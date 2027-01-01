@@ -1,28 +1,108 @@
-on:
-    push:
-        tags:
-            - "[0-9]+.*"
-  
+# Triggered by pushing to master with a commit message containing:
+#   "chore: release"            -> publish to all targets (openvsx, vscode)
+#   "chore: release(openvsx)"   -> only the listed targets (comma separated)
+# Can also be run manually
 name: Deploy Extension
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'master'
+
 jobs:
-    deploy:
-        runs-on: ubuntu-latest
-        steps:
-            - uses: actions/checkout@v2
-              with:
-                submodules: true
-            - uses: actions/setup-node@v1
-              with:
-                node-version: 16
-            - run: npm ci
-            - run: npm run esbuild-base -- --minify
-            - run: npm run buildoutput
-            - name: Publish to Open VSX Registry
-              uses: HaaLeo/publish-vscode-extension@v1
-              with:
-                pat: ${{ secrets.OPEN_VSX_TOKEN }}
-            - name: Publish to Visual Studio Marketplace
-              uses: HaaLeo/publish-vscode-extension@v1
-              with:
-                pat: ${{ secrets.VS_MARKETPLACE_TOKEN }}
-                registryUrl: https://marketplace.visualstudio.com
+  build:
+    if: "github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'chore: release')"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      openvsx: ${{ steps.targets.outputs.openvsx }}
+      vscode: ${{ steps.targets.outputs.vscode }}
+
+    steps:
+    - name: Read release targets
+      id: targets
+      env:
+        COMMIT_MSG: ${{ github.event.head_commit.message }}
+      run: |
+        ALL="openvsx vscode"
+        TARGETS=$(grep -o -m1 'chore: release([^)]*)' <<< "$COMMIT_MSG" | sed 's/.*(\(.*\))/\1/' | tr ',' ' ' || true)
+        TARGETS=${TARGETS:-$ALL}
+        for t in $TARGETS; do
+          if ! grep -qw "$t" <<< "$ALL"; then
+            echo "::error::Unknown release target '$t' (valid: $ALL)"
+            exit 1
+          fi
+        done
+        for t in $ALL; do
+          if grep -qw "$t" <<< "$TARGETS"; then echo "$t=true" >> "$GITHUB_OUTPUT"; else echo "$t=false" >> "$GITHUB_OUTPUT"; fi
+        done
+        echo "Release targets: $TARGETS"
+
+    - uses: actions/checkout@v4
+      with:
+        submodules: true
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: npm
+
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+
+    - name: Install deps
+      run: npm ci
+
+    # Equivalent to prev version build scripts
+    - name: Build and package extension
+      run: npx --yes @vscode/vsce package --no-dependencies --out extension.vsix
+
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: extension
+        path: extension.vsix
+        if-no-files-found: error
+
+  publish-openvsx:
+    name: Publish (Open VSX)
+    needs: build
+    if: needs.build.outputs.openvsx == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+    - name: Download build artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: extension
+
+    - name: Publish to Open VSX Registry
+      uses: HaaLeo/publish-vscode-extension@v1
+      with:
+        pat: ${{ secrets.OPEN_VSX_TOKEN }}
+        extensionFile: extension.vsix
+
+  publish-vscode:
+    name: Publish (VS Marketplace)
+    needs: build
+    if: needs.build.outputs.vscode == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+    - name: Download build artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: extension
+
+    - name: Publish to Visual Studio Marketplace
+      uses: HaaLeo/publish-vscode-extension@v2
+      with:
+        trustedPublishing: true
+        registryUrl: https://marketplace.visualstudio.com
+        extensionFile: extension.vsix
