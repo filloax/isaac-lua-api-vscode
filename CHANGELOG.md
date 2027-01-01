@@ -1,5 +1,14 @@
 # Change Log
 
+* [1.19.0]
+    - Support for REPENTOGON 2.0
+    - Add Repentance+ GridRoom enums
+    - Fix MC_POST_PICKUP_GET_LOOT_LIST missing the LootList argument
+    - Fix EntityPlayer:DropCollectible's return value
+    - Fix Beam's constructor overload not returning Beam
+    - MusicManager:Play's Volume arg is optional
+    - Various miscellaneous comment updates
+
 * [1.18.2]
     - Remove lua runtime version setting as it broke some things with assumptions
 
