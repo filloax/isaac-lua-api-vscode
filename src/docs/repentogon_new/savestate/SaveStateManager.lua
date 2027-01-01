@@ -30,7 +30,7 @@ end
 ---
 ---Additionally returns whether or not the table is newly created or pre-existing.
 ---@param modRef ModReference
----@param saveState EntitiesSaveState
+---@param saveState EntitySaveState
 ---@return table, boolean
 function SaveStateManager.GetEntitySaveStateData(modRef, saveState)
 end
@@ -44,7 +44,7 @@ end
 
 ---Like `GetEntitySaveStateData` but only returns a table if it already exists.
 ---@param modRef ModReference
----@param saveState EntitiesSaveState
+---@param saveState EntitySaveState
 ---@return table?
 function SaveStateManager.TryGetEntitySaveStateData(modRef, saveState)
 end

@@ -3,7 +3,7 @@ local EntitiesSaveStateVector = {}
 
 ---TODO: Document me!
 ---@param index integer
----@return EntitiesSaveState
+---@return EntitySaveState
 function EntitiesSaveStateVector:Get(index)
 end
 
@@ -11,7 +11,7 @@ end
 ---@param type EntityType
 ---@param variant? integer @default: `0`
 ---@param subType? integer @default: `0`
----@return EntitiesSaveState
+---@return EntitySaveState
 function EntitiesSaveStateVector:GetByType(type, variant, subType)
 end
 

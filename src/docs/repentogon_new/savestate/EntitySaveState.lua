@@ -1,204 +1,204 @@
----@class EntitiesSaveState
-local EntitiesSaveState = {}
+---@class EntitySaveState
+local EntitySaveState = {}
 
 ---TODO: Document me!
 ---@return boolean
-function EntitiesSaveState:GetB1()
+function EntitySaveState:GetB1()
 end
 
 ---TODO: Document me!
 ---@return boolean
-function EntitiesSaveState:GetB2()
+function EntitySaveState:GetB2()
 end
 
----TODO: Document me!
+---Returns the equivalent `Entity.DropSeed`
 ---@return integer
-function EntitiesSaveState:GetDropSeed()
+function EntitySaveState:GetDropSeed()
 end
 
 ---TODO: Document me!
 ---@return number
-function EntitiesSaveState:GetF1()
+function EntitySaveState:GetF1()
 end
 
 ---TODO: Document me!
 ---@return number
-function EntitiesSaveState:GetF2()
+function EntitySaveState:GetF2()
+end
+
+---Returns the equivalent `Entity.SpawnGridIndex`
+---@return integer
+function EntitySaveState:GetGridSpawnIdx()
 end
 
 ---TODO: Document me!
 ---@return integer
-function EntitiesSaveState:GetGridSpawnIdx()
+function EntitySaveState:GetI1()
 end
 
 ---TODO: Document me!
 ---@return integer
-function EntitiesSaveState:GetI1()
+function EntitySaveState:GetI2()
 end
 
 ---TODO: Document me!
 ---@return integer
-function EntitiesSaveState:GetI2()
+function EntitySaveState:GetI3()
 end
 
 ---TODO: Document me!
 ---@return integer
-function EntitiesSaveState:GetI3()
+function EntitySaveState:GetI4()
 end
 
 ---TODO: Document me!
 ---@return integer
-function EntitiesSaveState:GetI4()
+function EntitySaveState:GetI5()
 end
 
 ---TODO: Document me!
 ---@return integer
-function EntitiesSaveState:GetI5()
+function EntitySaveState:GetI6()
 end
 
 ---TODO: Document me!
 ---@return integer
-function EntitiesSaveState:GetI6()
+function EntitySaveState:GetI7()
 end
 
 ---TODO: Document me!
 ---@return integer
-function EntitiesSaveState:GetI7()
+function EntitySaveState:GetI8()
 end
 
----TODO: Document me!
+---Returns the equivalent `Entity.InitSeed`
 ---@return integer
-function EntitiesSaveState:GetI8()
+function EntitySaveState:GetInitSeed()
 end
 
----TODO: Document me!
----@return integer
-function EntitiesSaveState:GetInitSeed()
-end
-
----TODO: Document me!
+---Returns the equivalent `Entity.SpawnerType`
 ---@return EntityType
-function EntitiesSaveState:GetSpawnerType()
+function EntitySaveState:GetSpawnerType()
 end
 
----TODO: Document me!
+---Returns the equivalent `Entity.SpawnerVariant`
 ---@return integer
-function EntitiesSaveState:GetSpawnerVariant()
+function EntitySaveState:GetSpawnerVariant()
 end
 
----TODO: Document me!
+---Returns the equivalent `Entity.SubType`
 ---@return integer
-function EntitiesSaveState:GetSubType()
+function EntitySaveState:GetSubType()
 end
 
----TODO: Document me!
+---Returns the equivalent `Entity.Type`
 ---@return EntityType
-function EntitiesSaveState:GetType()
+function EntitySaveState:GetType()
 end
 
 ---TODO: Document me!
 ---@return integer
-function EntitiesSaveState:GetU1()
+function EntitySaveState:GetU1()
 end
 
----TODO: Document me!
+---Returns the equivalent `Entity.Variant`
 ---@return integer
-function EntitiesSaveState:GetVariant()
+function EntitySaveState:GetVariant()
 end
 
 ---TODO: Document me!
 ---@param value boolean
-function EntitiesSaveState:SetB1(value)
+function EntitySaveState:SetB1(value)
 end
 
 ---TODO: Document me!
 ---@param value boolean
-function EntitiesSaveState:SetB2(value)
+function EntitySaveState:SetB2(value)
 end
 
 ---TODO: Document me!
 ---@param value number
-function EntitiesSaveState:SetF1(value)
+function EntitySaveState:SetF1(value)
 end
 
 ---TODO: Document me!
 ---@param value number
-function EntitiesSaveState:SetF2(value)
+function EntitySaveState:SetF2(value)
 end
 
 ---TODO: Document me!
 ---@param value integer
-function EntitiesSaveState:SetI1(value)
+function EntitySaveState:SetI1(value)
 end
 
 ---TODO: Document me!
 ---@param value integer
-function EntitiesSaveState:SetI2(value)
+function EntitySaveState:SetI2(value)
 end
 
 ---TODO: Document me!
 ---@param value integer
-function EntitiesSaveState:SetI3(value)
+function EntitySaveState:SetI3(value)
 end
 
 ---TODO: Document me!
 ---@param value integer
-function EntitiesSaveState:SetI4(value)
+function EntitySaveState:SetI4(value)
 end
 
 ---TODO: Document me!
 ---@param value integer
-function EntitiesSaveState:SetI5(value)
+function EntitySaveState:SetI5(value)
 end
 
 ---TODO: Document me!
 ---@param value integer
-function EntitiesSaveState:SetI6(value)
+function EntitySaveState:SetI6(value)
 end
 
 ---TODO: Document me!
 ---@param value integer
-function EntitiesSaveState:SetI7(value)
+function EntitySaveState:SetI7(value)
 end
 
 ---TODO: Document me!
 ---@param value integer
-function EntitiesSaveState:SetI8(value)
+function EntitySaveState:SetI8(value)
 end
 
----TODO: Document me!
+---Sets the equivalent `Entity.Position`
 ---@param position Vector
-function EntitiesSaveState:SetPos(position)
+function EntitySaveState:SetPos(position)
 end
 
----TODO: Document me!
+---Sets the equivalent `Entity.SubType`
 ---@param subType integer
-function EntitiesSaveState:SetSubType(subType)
+function EntitySaveState:SetSubType(subType)
 end
 
----TODO: Document me!
+---Sets the equivalent `Entity.Type`
 ---@param type integer
-function EntitiesSaveState:SetType(type)
+function EntitySaveState:SetType(type)
 end
 
 ---TODO: Document me!
 ---@param num integer
-function EntitiesSaveState:SetU1(num)
+function EntitySaveState:SetU1(num)
 end
 
----TODO: Document me!
+---Sets the equivalent `Entity.Variant`
 ---@param variant integer
-function EntitiesSaveState:SetVariant(variant)
+function EntitySaveState:SetVariant(variant)
 end
 
 ---Returns whatever icon would be used for the entity.
 ---@return MinimapIcon? `nil` if no icon would be shown.
-function EntitiesSaveState:GetMinimapIcon()
+function EntitySaveState:GetMinimapIcon()
 end
 
 ---If the entity has an override icon set, returns it.
 ---@return MinimapIcon? `nil` if no override is set
-function EntitiesSaveState:GetMinimapIconOverride()
+function EntitySaveState:GetMinimapIconOverride()
 end
 
 ---Allows setting a persistent override to the icon for this specific entity. Not entities of its type - this SPECIFIC one, for as long as it persists.
@@ -207,13 +207,13 @@ end
 ---@param animation string
 ---@param frame integer
 ---@param modReference? ModReference @default: `nil`.
-function EntitiesSaveState:SetMinimapIconOverride(group, priority, animation, frame, modReference)
+function EntitySaveState:SetMinimapIconOverride(group, priority, animation, frame, modReference)
 end
 
 ---Unique override that prevents this entity from creating a minimap icon at all.
-function EntitiesSaveState:HideMinimapIcon()
+function EntitySaveState:HideMinimapIcon()
 end
 
 ---Removes any existing minimap icon override for this entity.
-function EntitiesSaveState:ClearMinimapIconOverride()
+function EntitySaveState:ClearMinimapIconOverride()
 end
