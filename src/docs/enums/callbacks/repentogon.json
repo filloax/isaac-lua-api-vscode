@@ -4881,7 +4881,7 @@
     "param": {
       "type": "StbType",
       "name": "StageID",
-      "optional": "true"
+      "optional": true
     },
     "comment": "Allows you to request adjustments to the game's vanilla level generation before it generates. StageID allows you to identify the current stage, including custom stages. Floor is 1 or 2 depending on if you're on a second floor, like Basement II."
   },
