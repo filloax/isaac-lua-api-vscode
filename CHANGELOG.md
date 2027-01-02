@@ -1,5 +1,9 @@
 # Change Log
 
+* [1.19.1]
+    - Fix StbType enum def (Ignatz)
+    - CallbackAutoComplete: Improve param name picking (Ignatz)
+
 * [1.19.0]
     - Support for REPENTOGON 2.0
     - Add Repentance+ GridRoom enums
