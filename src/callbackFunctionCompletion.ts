@@ -124,7 +124,7 @@ function getFuncNameFromCallback(callbackName: string): string{
     let funcName = prefix;
 
     const startFrom = (words[0] === "MC") ? 2 : 1;
-    
+
     words.map((word, idx) => {
         if (idx >= startFrom){
             funcName += word.charAt(0) + word.substring(1).toLowerCase();
@@ -203,7 +203,7 @@ interface CompletionPair {
     isColonMethod: boolean;
 }
 
-export function inlineParamCompletion(context: vscode.ExtensionContext) {    
+export function inlineParamCompletion(context: vscode.ExtensionContext) {
     rebuildCallbacks(getIsaacLuaConfig());
     context.subscriptions.push(onChangeIsaacLuaConfig(rebuildCallbacks));
     context.subscriptions.push(vscode.workspace.onDidCloseTextDocument(doc => {
@@ -225,12 +225,12 @@ export function inlineParamCompletion(context: vscode.ExtensionContext) {
             let lineAST = luaparse.parse(luaLineCode, {wait: false, comments: false});
             const statement = lineAST.body[0];
             if (!statement || statement.type !== 'CallStatement') {return [];}
-            
+
             const callExpr = statement.expression;
             if (callExpr.type !== 'CallExpression') {return [];}
 
             const match = getRegisterConfig(callExpr);
-            if(!match){return[];} 
+            if(!match){return[];}
             const funcIndex = match.cfg.funcArg + match.offset;
             const idIndex = match.cfg.idArg + match.offset;
 
@@ -301,32 +301,36 @@ export function inlineParamCompletion(context: vscode.ExtensionContext) {
             //Step 3: Add params based on callback used
             const paramAliases = config.callbackParamAliases;
             let callback = callbacksMerged[callbackName];
-            
+
             let callbackParams: string[] = [];
             if(callback !== undefined && callback.args !== undefined){
                 callbackParams = callback.args.map((arg, idx) => {
-                    if(!arg.name){
-                        return `unknownArg${idx + 1}`;
-                    }
-                    
-                    let name: string;
+                    let nonParsedName: string;
 
-                    if(arg.name === arg.name.toUpperCase()){
-                        name = arg.name.toLowerCase();
+                    if(arg.name){
+                        nonParsedName = arg.name;
                     } else {
-                        name = arg.name.charAt(0).toLowerCase() + arg.name.slice(1);
+                        nonParsedName = arg.type;
                     }
 
-                    if(paramAliases[name]){
-                        return paramAliases[name];
+                    let parsedName: string;
+
+                    if(nonParsedName === nonParsedName.toUpperCase()){
+                        parsedName = nonParsedName.toLowerCase();
                     } else {
-                        return name;
+                        parsedName = nonParsedName.charAt(0).toLowerCase() + nonParsedName.slice(1);
+                    }
+
+                    if(paramAliases[parsedName]){
+                        return paramAliases[parsedName];
+                    } else {
+                        return parsedName;
                     }
                 });
             }
 
             const finalCompletionItems: vscode.InlineCompletionItem[] = [];
-            
+
             completionPairs.map((pair) => {
                 let inlineStr = pair.inlineString;
                 let bodyStr = pair.bodyString;
@@ -349,14 +353,14 @@ export function inlineParamCompletion(context: vscode.ExtensionContext) {
                 const indent = beforeCursor.match(/^\s*/)?.[0] || "";
                 if (!inlineStr.includes('(')) {
                     const indentedBody = bodyStr.split('\n').map(line => indent + line).join('\n');
-                    
+
                     let finalLineText = lineText;
                     if (lineText.trimEnd().endsWith(')')) {
                         const parIdx = lineText.lastIndexOf(')');
                         finalLineText = lineText.slice(0, parIdx) + lineText.slice(parIdx + 1);
                     }
                     const replacementText = `${inlineStr}\n${indentedBody}\n${finalLineText + inlineStr}`;
-                    
+
                     const completionItem = new vscode.InlineCompletionItem(
                         replacementText,
                         new vscode.Range(position, position)
